@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Quản lý tồn kho</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="brand" th:href="@{/books}">📘 BookStore Admin</a>
+    <div class="nav-links">
+        <a th:href="@{/books}">Trang chủ</a>
+        <a th:href="@{/admin/orders}">Đơn hàng & Doanh thu</a>
+        <a th:href="@{/admin/inventory}">Quản lý kho</a>
+        <a class="btn-outline" th:href="@{/logout}">Đăng xuất</a>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="page-header">
+        <h1>Quản lý tồn kho (UniqueInventory)</h1>
+    </div>
+
+    <div class="card-panel">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tên sách</th>
+                    <th>Giá bán</th>
+                    <th>Tồn kho hiện tại</th>
+                    <th>Nhập thêm kho</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${items}">
+                    <td th:text="${item.product.name}">Clean Code</td>
+                    <td th:text="${item.product.price}">EUR 35.00</td>
+                    <td><span class="stock-tag" th:text="${item.quantity}">10</span></td>
+                    <td>
+                        <form class="add-cart-form" th:action="@{/admin/inventory/restock/{id}(id=${item.id})}" method="post">
+                            <input type="number" name="amount" value="5" min="1">
+                            <button type="submit" class="btn btn-primary" style="flex: 0;">+ Nhập kho</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</body>
+</html>

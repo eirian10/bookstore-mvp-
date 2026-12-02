@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>BookStore - Danh mục sách</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="brand" th:href="@{/books}">📘 BookStore MVP</a>
+    <div class="nav-links">
+        <a th:href="@{/books}">Danh mục sách</a>
+        <a th:href="@{/cart}" sec:authorize="isAuthenticated()">Giỏ hàng</a>
+        <a th:href="@{/admin/orders}" sec:authorize="hasRole('BOSS')">Đơn hàng & Doanh thu</a>
+        <a th:href="@{/admin/inventory}" sec:authorize="hasRole('BOSS')">Quản lý kho</a>
+        <a class="btn-outline" th:href="@{/login}" sec:authorize="!isAuthenticated()">Đăng nhập</a>
+        <a class="btn-outline" th:href="@{/logout}" sec:authorize="isAuthenticated()">Đăng xuất</a>
+    </div>
+</nav>
+
+<main class="container">
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <div class="page-header">
+        <h1>Khám phá đầu sách nổi bật</h1>
+        <div class="filter-bar">
+            <a class="filter-pill" th:classappend="${selectedGenre == 'ALL'} ? 'active'" th:href="@{/books(genre='ALL')}">Tất cả</a>
+            <a class="filter-pill" th:classappend="${selectedGenre == 'Technology'} ? 'active'" th:href="@{/books(genre='Technology')}">Technology</a>
+            <a class="filter-pill" th:classappend="${selectedGenre == 'Self-Help'} ? 'active'" th:href="@{/books(genre='Self-Help')}">Self-Help</a>
+            <a class="filter-pill" th:classappend="${selectedGenre == 'History'} ? 'active'" th:href="@{/books(genre='History')}">History</a>
+        </div>
+    </div>
+
+    <div class="book-grid">
+        <div class="book-card" th:each="book : ${books}">
+            <div>
+                <span class="badge-genre" th:text="${book.genre}">Technology</span>
+                <h2 class="book-title" th:text="${book.name}">Clean Code</h2>
+                <p class="book-meta">
+                    Tác giả: <strong th:text="${book.author}">Robert C. Martin</strong><br>
+                    ISBN: <span th:text="${book.isbn}">978-0132350884</span>
+                </p>
+            </div>
+            <div>
+                <div class="book-price-row">
+                    <span class="price" th:text="${book.price}">EUR 35.00</span>
+                    <span class="stock-tag">Tồn kho: <span th:text="${stockMap.get(book)}">10</span></span>
+                </div>
+                <form class="add-cart-form" th:action="@{/cart}" method="post">
+                    <input type="hidden" name="pid" th:value="${book.id}">
+                    <input type="number" name="number" value="1" min="1">
+                    <button type="submit" class="btn btn-primary">Thêm vào giỏ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

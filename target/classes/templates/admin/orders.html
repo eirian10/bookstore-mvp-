@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Đơn hàng & Doanh thu</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="brand" th:href="@{/books}">📘 BookStore Admin</a>
+    <div class="nav-links">
+        <a th:href="@{/books}">Trang chủ</a>
+        <a th:href="@{/admin/orders}">Đơn hàng & Doanh thu</a>
+        <a th:href="@{/admin/inventory}">Quản lý kho</a>
+        <a class="btn-outline" th:href="@{/logout}">Đăng xuất</a>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="summary-box" style="margin-top: 0; margin-bottom: 24px;">
+        <div>
+            <div style="color: #475569; font-weight: 600;">Tổng doanh thu ghi nhận tự động (Accountancy)</div>
+            <div class="total-value" th:text="${totalRevenue}">EUR 0.00</div>
+        </div>
+    </div>
+
+    <div class="card-panel">
+        <h2 style="color: #1E3A8A; margin-bottom: 12px;">Đơn hàng đã hoàn tất</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Ngày tạo</th>
+                    <th>Trạng thái</th>
+                    <th>Tổng tiền</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="order : ${orders}">
+                    <td th:text="${order.id}">id</td>
+                    <td th:text="${order.dateCreated}">2026-12-02</td>
+                    <td><span class="badge-genre" th:text="${order.orderStatus}">COMPLETED</span></td>
+                    <td th:text="${order.total}">EUR 35.00</td>
+                    <td>
+                        <form th:action="@{/admin/orders/cancel/{id}(id=${order.id})}" method="post">
+                            <button type="submit" class="btn btn-danger">Hủy đơn (Hoàn kho)</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</body>
+</html>
